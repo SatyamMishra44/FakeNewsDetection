@@ -1,0 +1,103 @@
+{
+  "selected_model": "tfidf_calibrated_linearsvc",
+  "model_file": "news_classifier.joblib",
+  "model_size_mb": 2.06,
+  "train_samples": 30881,
+  "test_samples": 7721,
+  "dataset_stats": {
+    "raw_fake_rows": 23481,
+    "raw_true_rows": 21417,
+    "after_empty_filter_fake": 22851,
+    "after_empty_filter_true": 21416,
+    "dedup_total_rows": 38602,
+    "dedup_fake_rows": 17440,
+    "dedup_true_rows": 21162
+  },
+  "benchmark": {
+    "tfidf_logreg": {
+      "accuracy": 0.9858,
+      "f1": 0.9871,
+      "roc_auc": 0.9992,
+      "confusion_matrix": [
+        [
+          3404,
+          84
+        ],
+        [
+          26,
+          4207
+        ]
+      ],
+      "train_seconds": 52.08
+    },
+    "tfidf_calibrated_linearsvc": {
+      "accuracy": 0.9898,
+      "f1": 0.9907,
+      "roc_auc": 0.9995,
+      "confusion_matrix": [
+        [
+          3440,
+          48
+        ],
+        [
+          31,
+          4202
+        ]
+      ],
+      "train_seconds": 52.36
+    }
+  },
+  "selected_metrics": {
+    "accuracy": 0.9898,
+    "f1": 0.9907,
+    "roc_auc": 0.9995,
+    "confusion_matrix": [
+      [
+        3440,
+        48
+      ],
+      [
+        31,
+        4202
+      ]
+    ],
+    "train_seconds": 52.36
+  },
+  "top_global_terms": {
+    "real_indicators": [
+      "said",
+      "president donald",
+      "trumps",
+      "wednesday",
+      "tuesday",
+      "thursday",
+      "friday",
+      "thats",
+      "monday",
+      "nov",
+      "president barack",
+      "im",
+      "republican",
+      "said statement",
+      "partys"
+    ],
+    "fake_indicators": [
+      "just",
+      "gop",
+      "president trump",
+      "obama",
+      "watch",
+      "breaking",
+      "america",
+      "mr",
+      "sen",
+      "hillary",
+      "president obama",
+      "rep",
+      "like",
+      "isis",
+      "didnt"
+    ]
+  },
+  "total_pipeline_seconds": 158.31
+}

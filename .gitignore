@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+News_Prediction/node_modules/
+News_Prediction/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -39,6 +39,11 @@ class FlaskApiTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_root_endpoint(self):
+        resp = self.client.get("/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.get_json()["status"], "ok")
+
     def test_health_endpoint(self):
         resp = self.client.get("/api/health")
         self.assertEqual(resp.status_code, 200)

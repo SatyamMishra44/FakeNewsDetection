@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 .venv/
 venv/
+Fake_News_Detector_Interview_Guide.pdf
+
 
 # Node / Frontend
 node_modules/

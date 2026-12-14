@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -154,6 +155,18 @@ def classify_text(raw_text: str) -> dict[str, Any]:
     }
 
 
+@app.route("/", methods=["GET"])
+def root():
+    """Root landing response for deployment health probes and browser checks."""
+    return jsonify(
+        {
+            "service": "Fake News Detector v2 API",
+            "status": "ok",
+            "endpoints": ["/api/health", "/api/predict", "/api/verify", "/api/extract-url"],
+        }
+    )
+
+
 @app.route("/api/health", methods=["GET"])
 def health():
     """Healthcheck and model metadata endpoint."""
@@ -225,10 +238,11 @@ def extract_url():
 
 if __name__ == "__main__":
     load_artifacts()
+    port = int(os.environ.get("PORT", 8080))
     try:
         from waitress import serve
 
-        print("Starting Waitress server on http://localhost:8080")
-        serve(app, host="0.0.0.0", port=8080)
+        print(f"Starting Waitress server on http://0.0.0.0:{port}")
+        serve(app, host="0.0.0.0", port=port)
     except ImportError:
-        app.run(host="0.0.0.0", port=8080, debug=False)
+        app.run(host="0.0.0.0", port=port, debug=False)
